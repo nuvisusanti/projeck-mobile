@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran & Virtual Lab XII TKJ - Konsentrasi Keahlian</title>
+  
+  <!-- Google Fonts: Inter & Fira Code (untuk Terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          },
+          colors: {
+            cyber: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              500: '#06b6d4',
+              600: '#0891b2',
+              900: '#164e63',
+            },
+            darkbg: '#090d16',
+            cardbg: '#0f172a',
+            borderdark: '#1e293b'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- ==============================================================================
+       KONFIGURASI MATERI & LINK VIDEO YOUTUBE (DILETAKKAN DI PALING ATAS AGAR MUDAH DIEDIT)
+       ============================================================================== -->
+  <script>
+    window.MATERI_CONFIG = [
+      {
+        id: "ASJ-01",
+        judul: "Perancangan Server VoIP (Voice over IP) & IP-PBX",
+        kategori: "Administrasi Server",
+        level: "Tingkat Lanjut",
+        durasi: "8 JP (2 Pertemuan)",
+        deskripsi: "Konfigurasi Server VoIP berbasis Asterisk / Issabel, registrasi nomor ekstensi SIP (Session Initiation Protocol), dialplan logic, codec audio, dan interkoneksi softphone (Zoiper/MicroSIP).",
+        kompetensi: [
+          "Memahami protokol komunikasi VoIP (SIP, H.323, RTP)",
+          "Konfigurasi file sip.conf dan extensions.conf di Asterisk",
+          "Implementasi Interactive Voice Response (IVR) & Voicemail",
+          "Troubleshooting latency, jitter, dan packet loss pada panggilan suara"
+        ],
+        videoUrl: "https://www.youtube.com/embed/kVuCg-o9s5c", // Tutorial Asterisk VoIP Server
+        jobsheetId: "JS-01",
+        badgeColor: "indigo"
+      },
+      {
+        id: "AIJ-02",
+        judul: "Multi-WAN Load Balancing (PCC) & Dynamic Routing OSPF",
+        kategori: "Infrastruktur Jaringan",
+        level: "Tingkat Lanjut",
+        durasi: "10 JP (2 Pertemuan)",
+        deskripsi: "Penggabungan 2 atau lebih jalur ISP menggunakan algoritma Per Connection Classifier (PCC), failover otomatis dengan script check gateway, serta routing OSPF multi-area pada MikroTik RouterOS.",
+        kompetensi: [
+          "Menganalisis konsep PCC (Both Addresses and Ports vs Both Addresses)",
+          "Penerapan Mangle prerouting, packet mark, dan routing mark",
+          "Konfigurasi OSPF Area 0 (Backbone), cost link, dan redistribute default route",
+          "Pengujian throughput failover saat salah satu ISP putus"
+        ],
+        videoUrl: "https://www.youtube.com/embed/EnjGvhPTt70", // Tutorial Load Balance PCC MikroTik (Citraweb)
+        jobsheetId: "JS-02",
+        badgeColor: "emerald"
+      },
+      {
+        id: "KJI-03",
+        judul: "Keamanan Jaringan, Port Knocking & WireGuard VPN",
+        kategori: "Cyber Security",
+        level: "Tingkat Mahir",
+        durasi: "8 JP (2 Pertemuan)",
+        deskripsi: "Penerapan sistem pertahanan router dari Brute Force, port scanner, penyembunyian service port dengan Port Knocking dynamic address-list, dan tunnel enkripsi WireGuard VPN modern.",
+        kompetensi: [
+          "Konfigurasi Firewall Filter Chain Input, Forward, & Raw Rule",
+          "Implementasi Port Knocking sequence (ICMP -> TCP Port A -> Buka Port Winbox)",
+          "Konfigurasi WireGuard Server & Client dengan Public/Private Key Cryptography",
+          "Analisis paket serangan dan handshake menggunakan Wireshark"
+        ],
+        videoUrl: "https://www.youtube.com/embed/52uShxAQLnM", // Tutorial Port Knocking MikroTik (Citraweb)
+        jobsheetId: "JS-03",
+        badgeColor: "rose"
+      },
+      {
+        id: "TJBL-04",
+        judul: "Teknologi Fiber Optic (Splicing, OTDR & FTTH Architecture)",
+        kategori: "Infrastruktur Fiber",
+        level: "Tingkat Lanjut",
+        durasi: "12 JP (3 Pertemuan)",
+        deskripsi: "K3 Fiber Optic, teknik penyambungan core kaca dengan Fusion Splicer, pemotongan sudut presisi fiber cleaver, pengukuran redaman total menggunakan OPM dan pelacakan event loss via OTDR pada jaringan FTTH.",
+        kompetensi: [
+          "Memahami spesifikasi kabel single-mode (ITU-T G.652D) dan multi-mode",
+          "Prosedur aman stripping, cleaning dengan alkohol 95%, dan cleaving",
+          "Pengoperasian Fusion Splicer dengan estimasi loss < 0.03 dB per core",
+          "Pengukuran Optical Power Meter (OPM) dan interpretasi kurva grafik OTDR"
+        ],
+        videoUrl: "https://www.youtube.com/embed/SJm7DhoNfEo", // Tutorial Splicing Fiber Optic (Citraweb)
+        jobsheetId: "JS-04",
+        badgeColor: "amber"
+      },
+      {
+        id: "ASJ-05",
+        judul: "Hosting Server & Automation Cloud aaPanel / Docker",
+        kategori: "Administrasi Server",
+        level: "Modern Tech",
+        durasi: "6 JP (1 Pertemuan)",
+        deskripsi: "Penyebaran Web Production Stack (Nginx, PHP-FPM, MariaDB), manajemen DNS Master/Slave BIND9, sertifikat SSL Let's Encrypt otomatis, serta pengenalan container Docker untuk microservices.",
+        kompetensi: [
+          "Instalasi dan hardening Linux Server (Debian 12 / Ubuntu Server)",
+          "Manajemen Virtual Host, Document Root, dan Rewrite Rule Nginx",
+          "Konfigurasi Record DNS (A, CNAME, MX, TXT) untuk domain sekolah",
+          "Dasar orkestrasi container Docker dan file docker-compose.yml"
+        ],
+        videoUrl: "https://www.youtube.com/embed/ntZ-JrDrLnM", // Tutorial aaPanel VPS Linux
+        jobsheetId: "JS-01",
+        badgeColor: "cyan"
+      }
+    ];
+  </script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Canvas Confetti untuk Quiz Success -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+    
+    .glow-cyan {
+      box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.35);
+    }
+    .glow-emerald {
+      box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.35);
+    }
+    .glass-nav {
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .terminal-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #334155 #0f172a;
+    }
+  </style>
+</head>
+<body class="bg-darkbg text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-borderdark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 via-blue-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 text-white font-bold text-xl">
+            <i class="fa-solid fa-network-wired"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300 bg-clip-text text-transparent">
+                LAB XII TKJ
+              </span>
+              <span class="px-2 py-0.5 text-[10px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 rounded-full">
+                KONSENTRASI KEAHLIAN
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium">SMK BISA - Media & Virtual Praktikum</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+          <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-1.5 rounded-lg transition-all text-cyan-400 bg-cyan-500/10 border border-cyan-500/30">
+            <i class="fa-solid fa-house mr-1.5 text-xs"></i>Beranda
+          </button>
+          <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
+            <i class="fa-solid fa-book-open mr-1.5 text-xs"></i>Modul Teori
+          </button>
+          <button onclick="switchTab('jobsheet')" id="nav-jobsheet" class="nav-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
+            <i class="fa-solid fa-flask-vial mr-1.5 text-xs"></i>Praktikum Lab
+          </button>
+          <button onclick="switchTab('terminal')" id="nav-terminal" class="nav-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
+            <i class="fa-solid fa-terminal mr-1.5 text-xs"></i>CLI Simulator
+          </button>
+          <button onclick="switchTab('tools')" id="nav-tools" class="nav-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
+            <i class="fa-solid fa-calculator mr-1.5 text-xs"></i>Lab Toolkit
+          </button>
+          <button onclick="switchTab('kuis')" id="nav-kuis" class="nav-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
+            <i class="fa-solid fa-trophy mr-1.5 text-xs"></i>Kuis UKK
+          </button>
+        </nav>
+
+        <!-- Right Action Button -->
+        <div class="flex items-center gap-2">
+          <button onclick="switchTab('presensi')" class="flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/20 transition-all transform active:scale-95">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Presensi Lab</span>
+          </button>
+          
+          <!-- Mobile Menu Toggle Button -->
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-400 hover:text-white focus:outline-none">
+            <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-borderdark bg-slate-900/95 px-4 pt-2 pb-4 space-y-1 text-sm font-medium">
+      <button onclick="switchTab('beranda'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-cyan-400 bg-cyan-500/10"><i class="fa-solid fa-house mr-2"></i>Beranda</button>
+      <button onclick="switchTab('materi'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-book-open mr-2"></i>Modul Teori</button>
+      <button onclick="switchTab('jobsheet'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-flask-vial mr-2"></i>Praktikum Lab (Jobsheet)</button>
+      <button onclick="switchTab('terminal'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-terminal mr-2"></i>CLI Simulator (MikroTik/Debian)</button>
+      <button onclick="switchTab('tools'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-calculator mr-2"></i>Lab Toolkit (Subnet & FO)</button>
+      <button onclick="switchTab('kuis'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-trophy mr-2"></i>Kuis & Asesmen UKK</button>
+      <button onclick="switchTab('presensi'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 bg-cyan-900/40"><i class="fa-solid fa-clipboard-user mr-2"></i>Presensi & Logbook</button>
+    </div>
+  </header>
+
+  <!-- ================= NOTIFICATION TOAST ================= -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ================= MAIN CONTAINER ================= -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ================= TAB 1: BERANDA ================= -->
+    <section id="tab-beranda" class="tab-content space-y-8">
+      
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/90 to-blue-950/40 border border-slate-800 p-6 md:p-10 shadow-2xl">
+        <div class="absolute -right-20 -top-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold tracking-wide">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+            </span>
+            KONSENTRASI KEAHLIAN TEKNIK KOMPUTER & JARINGAN
+          </div>
+          
+          <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Kuasai Administrasi Server, Routing Lanjut & <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Infrastruktur Fiber Optic</span>
+          </h1>
+          
+          <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+            Portal pembelajaran interaktif khusus siswa Kelas XII SMK TKJ / TJKT. Dilengkapi dengan modul terstruktur kurikulum industri, jobsheet panduan praktikum laboratorium, simulator terminal RouterOS & Linux, serta alat hitung kalkulator subnet & redaman optik.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="switchTab('jobsheet')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center gap-2">
+              <i class="fa-solid fa-microchip"></i>
+              Mulai Praktikum Lab
+            </button>
+            <button onclick="switchTab('terminal')" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-sm transition-all flex items-center gap-2">
+              <i class="fa-solid fa-terminal text-cyan-400"></i>
+              Coba Simulator CLI
+            </button>
+            <button onclick="switchTab('materi')" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-sm transition-all flex items-center gap-2">
+              <i class="fa-solid fa-book-bookmark text-amber-400"></i>
+              Daftar Modul
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats Banner -->
+        <div class="mt-8 pt-6 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-800">
+            <div class="text-2xl font-bold text-cyan-400">5 Modul</div>
+            <div class="text-xs text-slate-400 font-medium">Standar Industri & UKK</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-800">
+            <div class="text-2xl font-bold text-emerald-400">4 Jobsheet</div>
+            <div class="text-xs text-slate-400 font-medium">Panduan Step-by-Step Lab</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-800">
+            <div class="text-2xl font-bold text-purple-400">Live CLI</div>
+            <div class="text-xs text-slate-400 font-medium">MikroTik & Debian Shell</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-800">
+            <div class="text-2xl font-bold text-amber-400">Cloud Sync</div>
+            <div class="text-xs text-slate-400 font-medium">Terhubung Google Sheets</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap 4 Pilar Kompetensi Keahlian XII TKJ -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-cubes-stacked text-cyan-400"></i>
+              Pilar Kompetensi Keahlian Kelas XII
+            </h2>
+            <p class="text-xs text-slate-400">Ruang lingkup materi esensial sesuai kurikulum kejuruan teknik jaringan</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Card 1: ASJ -->
+          <div class="group p-5 rounded-2xl bg-cardbg border border-borderdark hover:border-indigo-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-server"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">ASJ / SysAdmin</span>
+            <h3 class="text-base font-bold text-white mt-1">Administrasi Server & VoIP</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+              Konfigurasi IP-PBX Asterisk, SIP Accounts, Dialplan, Web Server Nginx, DNS BIND9, dan Cloud Control Panel aaPanel.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400">2 Modul Teori</span>
+              <button onclick="filterAndOpenMateri('Administrasi Server')" class="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
+                Jelajahi <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: AIJ -->
+          <div class="group p-5 rounded-2xl bg-cardbg border border-borderdark hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">AIJ / Networking</span>
+            <h3 class="text-base font-bold text-white mt-1">Routing Lanjut & Load Balance</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+              Manajemen bandwidth Queue Tree/PCQ, Multi-WAN Load Balancing PCC & Failover, serta Routing Dinamis OSPF & BGP.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400">1 Modul Praktik</span>
+              <button onclick="filterAndOpenMateri('Infrastruktur Jaringan')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+                Jelajahi <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3: KJI -->
+          <div class="group p-5 rounded-2xl bg-cardbg border border-borderdark hover:border-rose-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+            <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400">KJI / Security</span>
+            <h3 class="text-base font-bold text-white mt-1">Keamanan Jaringan & VPN</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+              Pertahanan port knocking, anti-bruteforce, packet sniffing Wireshark, dan secure tunneling protokol WireGuard.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400">1 Modul Praktik</span>
+              <button onclick="filterAndOpenMateri('Cyber Security')" class="text-rose-400 hover:text-rose-300 font-semibold flex items-center gap-1">
+                Jelajahi <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 4: TJBL -->
+          <div class="group p-5 rounded-2xl bg-cardbg border border-borderdark hover:border-amber-500/50 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-bolt-lightning"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">TJBL / FTTH</span>
+            <h3 class="text-base font-bold text-white mt-1">Fiber Optic & Splicing</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+              Teknik pengupasan, cleaving presisi, fusion splicing core kaca, uji redaman OPM dan troubleshooting jaringan FTTH.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+              <span class="text-slate-400">1 Modul Praktik</span>
+              <button onclick="filterAndOpenMateri('Infrastruktur Fiber')" class="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1">
+                Jelajahi <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Quick Interactive Feature Spotlight -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <!-- Feature 1: Terminal Simulator Teaser -->
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 text-[11px] font-bold rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              Interactive Terminal
+            </span>
+            <i class="fa-solid fa-terminal text-purple-400"></i>
+          </div>
+          <h4 class="text-lg font-bold text-white">Simulator CLI MikroTik & Debian</h4>
+          <p class="text-xs text-slate-400">
+            Latihan mengetik syntax RouterOS (<code class="text-purple-300">ip address print</code>) atau Linux (<code class="text-purple-300">systemctl status asterisk</code>) langsung di browser tanpa instalasi!
+          </p>
+          <button onclick="switchTab('terminal')" class="text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1.5 pt-1">
+            Buka Terminal <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
+
+        <!-- Feature 2: FO Calculator Teaser -->
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 text-[11px] font-bold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              Lab Calculator
+            </span>
+            <i class="fa-solid fa-calculator text-amber-400"></i>
+          </div>
+          <h4 class="text-lg font-bold text-white">Hitung Redaman Link Budget FO</h4>
+          <p class="text-xs text-slate-400">
+            Kalkulator otomatis untuk menghitung redaman total kabel serat optik (dB) dan menentukan apakah koneksi FTTH memenuhi standar kelayakan Telkom.
+          </p>
+          <button onclick="switchTab('tools')" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 pt-1">
+            Gunakan Kalkulator <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
+
+        <!-- Feature 3: Online Attendance -->
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 text-[11px] font-bold rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+              Presensi & Logbook
+            </span>
+            <i class="fa-solid fa-cloud-arrow-up text-cyan-400"></i>
+          </div>
+          <h4 class="text-lg font-bold text-white">Pencatatan Presensi & Log Praktik</h4>
+          <p class="text-xs text-slate-400">
+            Catat kehadiran dan hasil praktikum lab Anda. Data langsung tersimpan di Google Spreadsheet guru secara otomatis dan terstruktur.
+          </p>
+          <button onclick="switchTab('presensi')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 pt-1">
+            Isi Presensi Sekarang <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 2: MODUL TEORI ================= -->
+    <section id="tab-materi" class="tab-content hidden space-y-6">
+      
+      <!-- Header Modul & Filter -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-cardbg p-5 rounded-2xl border border-borderdark">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-book-open text-cyan-400"></i>
+            Katalog Modul Konsentrasi Keahlian
+          </h2>
+          <p class="text-xs text-slate-400">Pelajari modul teori pendukung praktikum dengan materi terstruktur dan video penjelasan</p>
+        </div>
+
+        <!-- Filter Buttons & Search -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <input type="text" id="materi-search" oninput="filterMateriList()" placeholder="Cari materi..." class="bg-slate-900 text-xs text-slate-200 pl-8 pr-3 py-2 rounded-xl border border-slate-700 focus:outline-none focus:border-cyan-500 w-44 md:w-56">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-500"></i>
+          </div>
+          
+          <select id="materi-category-filter" onchange="filterMateriList()" class="bg-slate-900 text-xs text-slate-200 px-3 py-2 rounded-xl border border-slate-700 focus:outline-none focus:border-cyan-500">
+            <option value="ALL">Semua Kategori</option>
+            <option value="Administrasi Server">Administrasi Server (ASJ)</option>
+            <option value="Infrastruktur Jaringan">Infrastruktur Jaringan (AIJ)</option>
+            <option value="Cyber Security">Cyber Security (KJI)</option>
+            <option value="Infrastruktur Fiber">Infrastruktur Fiber (TJBL)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grid Modul Cards -->
+      <div id="materi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Generated by JavaScript renderMateriCards() -->
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 3: PRAKTIKUM LAB (JOBSHEET) ================= -->
+    <section id="tab-jobsheet" class="tab-content hidden space-y-6">
+      
+      <div class="bg-cardbg p-5 rounded-2xl border border-borderdark flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-flask-vial text-emerald-400"></i>
+            Lembar Kerja Praktikum Siswa (Jobsheet Lab)
+          </h2>
+          <p class="text-xs text-slate-400">Ikuti panduan praktikum step-by-step dengan standar keselamatan K3 dan konfigurasi nyata</p>
+        </div>
+
+        <!-- Jobsheet Selector Dropdown -->
+        <div class="flex items-center gap-2">
+          <label class="text-xs text-slate-400 font-medium">Pilih Praktikum:</label>
+          <select id="select-jobsheet" onchange="loadSelectedJobsheet()" class="bg-slate-900 text-xs text-slate-200 px-3 py-2 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
+            <option value="JS-01">Jobsheet 1: VoIP Server Asterisk</option>
+            <option value="JS-02">Jobsheet 2: Dual-WAN PCC MikroTik</option>
+            <option value="JS-03">Jobsheet 3: WireGuard & Port Knocking</option>
+            <option value="JS-04">Jobsheet 4: Fusion Splicing & OPM FO</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Jobsheet Detail Display Container -->
+      <div id="jobsheet-detail-container" class="bg-cardbg border border-borderdark rounded-2xl p-6 space-y-6">
+        <!-- Rendered by JavaScript renderJobsheetDetail() -->
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 4: CLI SIMULATOR ================= -->
+    <section id="tab-terminal" class="tab-content hidden space-y-6">
+      
+      <!-- Terminal Header / OS Mode Switcher -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-cardbg p-4 rounded-2xl border border-borderdark">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-terminal"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Interactive Network Terminal Simulator</h3>
+            <p class="text-xs text-slate-400">Latihan sintaks perintah nyata tanpa takut merusak perangkat keras</p>
+          </div>
+        </div>
+
+        <!-- Toggle Switcher -->
+        <div class="flex items-center gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs">
+          <button id="term-mode-mikrotik" onclick="setTerminalMode('mikrotik')" class="px-3 py-1.5 rounded-lg font-semibold bg-purple-600 text-white transition-all">
+            MikroTik RouterOS
+          </button>
+          <button id="term-mode-linux" onclick="setTerminalMode('linux')" class="px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition-all">
+            Linux Debian 12
+          </button>
+        </div>
+      </div>
+
+      <!-- Terminal Window Box -->
+      <div class="rounded-2xl border border-slate-800 bg-[#0a0f1d] shadow-2xl overflow-hidden">
+        
+        <!-- Window Top Bar -->
+        <div class="bg-slate-900/90 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+            <span id="term-window-title" class="ml-2 font-mono text-xs text-slate-400">admin@MikroTik-LabXII (RouterOS v7.12)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="clearTerminal()" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 transition-colors">
+              <i class="fa-solid fa-broom mr-1"></i>Bersihkan Layar
+            </button>
+          </div>
+        </div>
+
+        <!-- Terminal Output Screen -->
+        <div id="terminal-screen" class="p-4 md:p-6 font-mono text-xs md:text-sm h-96 overflow-y-auto space-y-2 terminal-scroll bg-[#070b14] text-slate-200">
+          <!-- Initial Welcome Text -->
+          <div class="text-cyan-400">
+            ========================================================================<br>
+            VIRTUAL NETWORK CLI SIMULATOR - LAB XII TKJ<br>
+            Ketik '<span class="text-yellow-400 font-bold">help</span>' untuk melihat daftar perintah yang didukung.<br>
+            ========================================================================
+          </div>
+        </div>
+
+        <!-- Terminal Input Bar -->
+        <div class="bg-slate-900/80 p-3 border-t border-slate-800 flex items-center gap-2 font-mono text-xs md:text-sm">
+          <span id="term-prompt-label" class="text-purple-400 font-semibold select-none whitespace-nowrap">[admin@MikroTik-LabXII] &gt;</span>
+          <input type="text" id="term-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Ketik perintah di sini (contoh: ip address print)..." class="flex-grow bg-transparent text-slate-100 focus:outline-none caret-cyan-400">
+          <button onclick="executeTerminalCommand()" class="px-3 py-1 bg-cyan-600 hover:bg-cyan-500 text-white rounded text-xs font-sans font-semibold">
+            Kirim
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Quick Command Cheatsheet Buttons -->
+      <div class="bg-cardbg p-4 rounded-2xl border border-borderdark space-y-2">
+        <div class="text-xs font-semibold text-slate-300 flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i>
+          Klik Cepat Perintah (Quick Snippets):
+        </div>
+        <div id="quick-commands-container" class="flex flex-wrap gap-2 text-xs font-mono">
+          <!-- Rendered dynamically depending on OS mode -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 5: LAB TOOLKIT (SUBNET & FO CALCULATOR) ================= -->
+    <section id="tab-tools" class="tab-content hidden space-y-6">
+      
+      <div class="bg-cardbg p-5 rounded-2xl border border-borderdark">
+        <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-amber-400"></i>
+          Laboratorium Toolkit & Kalkulator Praktikum
+        </h2>
+        <p class="text-xs text-slate-400">Alat bantu praktis menghitung subnet IPv4 dan analisis link budget redaman serat optik</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- TOOL 1: IPv4 SUBNETTING CALCULATOR -->
+        <div class="bg-cardbg border border-borderdark rounded-2xl p-6 space-y-5">
+          <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">Kalkulator Subnetting IPv4 & CIDR</h3>
+              <p class="text-xs text-slate-400">Menghitung Network, Broadcast, Range Host, & Netmask</p>
+            </div>
+          </div>
+
+          <!-- Input Fields -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">IP Address</label>
+              <input type="text" id="calc-ip" value="192.168.10.75" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500 font-mono">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Prefix CIDR</label>
+              <select id="calc-cidr" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500 font-mono">
+                <!-- CIDR Options from /24 down to /30 -->
+                <option value="24">/24 (255.255.255.0)</option>
+                <option value="25">/25 (255.255.255.128)</option>
+                <option value="26" selected>/26 (255.255.255.192)</option>
+                <option value="27">/27 (255.255.255.224)</option>
+                <option value="28">/28 (255.255.255.240)</option>
+                <option value="29">/29 (255.255.255.248)</option>
+                <option value="30">/30 (255.255.255.252)</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="calculateSubnet()" class="w-full py-2.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl text-xs font-bold transition-all shadow-md">
+            Hitung Parameter Subnet
+          </button>
+
+          <!-- Result Card -->
+          <div id="subnet-result" class="bg-slate-900/90 rounded-xl p-4 border border-slate-800 space-y-2 text-xs font-mono">
+            <div class="flex justify-between py-1 border-b border-slate-800">
+              <span class="text-slate-400">Network ID:</span>
+              <span id="res-net-id" class="text-cyan-400 font-bold">192.168.10.64</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-slate-800">
+              <span class="text-slate-400">Broadcast ID:</span>
+              <span id="res-bcast-id" class="text-cyan-400 font-bold">192.168.10.127</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-slate-800">
+              <span class="text-slate-400">Subnet Mask:</span>
+              <span id="res-netmask" class="text-slate-200">255.255.255.192</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-slate-800">
+              <span class="text-slate-400">Usable Host Range:</span>
+              <span id="res-usable-range" class="text-emerald-400 font-bold">192.168.10.65 - 192.168.10.126</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-slate-800">
+              <span class="text-slate-400">Jumlah Host Valid:</span>
+              <span id="res-total-hosts" class="text-amber-400 font-bold">62 Host</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-slate-400">Wildcard Mask:</span>
+              <span id="res-wildcard" class="text-purple-400">0.0.0.63</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOL 2: FIBER OPTIC LINK BUDGET CALCULATOR -->
+        <div class="bg-cardbg border border-borderdark rounded-2xl p-6 space-y-5">
+          <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-bolt-lightning"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">Kalkulator Redaman Fiber Optic</h3>
+              <p class="text-xs text-slate-400">Analisis Link Loss Budget Standar ITU-T / FTTH</p>
+            </div>
+          </div>
+
+          <!-- Input FO Parameters -->
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">Panjang Kabel (km)</label>
+              <input type="number" id="fo-length" value="2.5" step="0.1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">Jumlah Splice (Titik)</label>
+              <input type="number" id="fo-splices" value="3" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">Jumlah Konektor SC</label>
+              <input type="number" id="fo-connectors" value="2" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">Splitter Pasif</label>
+              <select id="fo-splitter" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:border-amber-500 focus:outline-none">
+                <option value="0">Tanpa Splitter (0 dB)</option>
+                <option value="3.5">Splitter 1:2 (~3.5 dB)</option>
+                <option value="7.2">Splitter 1:4 (~7.2 dB)</option>
+                <option value="10.5" selected>Splitter 1:8 (~10.5 dB)</option>
+                <option value="14.0">Splitter 1:16 (~14.0 dB)</option>
+                <option value="17.5">Splitter 1:32 (~17.5 dB)</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="calculateFOLoss()" class="w-full py-2.5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white rounded-xl text-xs font-bold transition-all shadow-md">
+            Hitung Total Loss & Kelayakan Link
+          </button>
+
+          <!-- Result FO Card -->
+          <div id="fo-result" class="bg-slate-900/90 rounded-xl p-4 border border-slate-800 space-y-2 text-xs">
+            <div class="flex justify-between py-1 border-b border-slate-800 font-mono">
+              <span class="text-slate-400">Total Redaman (Loss):</span>
+              <span id="fo-res-loss" class="text-amber-400 font-bold text-sm">12.02 dB</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-slate-800 font-mono">
+              <span class="text-slate-400">Estimasi Rx Power (TX +3 dBm):</span>
+              <span id="fo-res-rx" class="text-cyan-400 font-bold">-9.02 dBm</span>
+            </div>
+            <div class="pt-2">
+              <div class="text-[11px] text-slate-400 mb-1">Status Kualitas Sambungan FTTH:</div>
+              <div id="fo-res-status" class="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Sangat Bagus (Ideal untuk layanan GPON/Internet)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 6: KUIS ASESMEN UKK ================= -->
+    <section id="tab-kuis" class="tab-content hidden space-y-6">
+      
+      <div class="bg-cardbg p-5 rounded-2xl border border-borderdark flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-trophy text-amber-400"></i>
+            Kuis Asesmen Mandiri & Uji Kompetensi Keahlian
+          </h2>
+          <p class="text-xs text-slate-400">Ukur tingkat pemahaman Anda dengan soal-soal standar sertifikasi teknisi jaringan</p>
+        </div>
+
+        <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 flex items-center gap-2">
+          <i class="fa-solid fa-rotate-left"></i>
+          Reset Kuis
+        </button>
+      </div>
+
+      <!-- Quiz Body Box -->
+      <div id="quiz-container" class="bg-cardbg border border-borderdark rounded-2xl p-6 space-y-6">
+        <!-- Rendered by JavaScript renderQuiz() -->
+      </div>
+
+    </section>
+
+    <!-- ================= TAB 7: PRESENSI & LOGBOOK ================= -->
+    <section id="tab-presensi" class="tab-content hidden space-y-6">
+      
+      <div class="bg-cardbg p-5 rounded-2xl border border-borderdark">
+        <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-clipboard-user text-cyan-400"></i>
+          Presensi & Logbook Praktikum Harian
+        </h2>
+        <p class="text-xs text-slate-400">Pencatatan resmi kehadiran dan laporan hasil pengujian laboratorium TKJ</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Form Presensi Cepat -->
+        <div class="bg-cardbg border border-borderdark rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2 pb-3 border-b border-slate-800">
+            <i class="fa-solid fa-user-check text-cyan-400 text-lg"></i>
+            <div>
+              <h3 class="text-base font-bold text-white">Form Kehadiran Sesi Lab</h3>
+              <p class="text-[11px] text-slate-400">Wajib diisi sebelum memulai sesi praktikum</p>
+            </div>
+          </div>
+
+          <form id="form-presensi" onsubmit="handlePresensiSubmit(event)" class="space-y-3 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">Nama Lengkap Siswa</label>
+              <input type="text" id="presensi-nama" required placeholder="Contoh: Muhammad Fikri" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Kelas</label>
+                <select id="presensi-kelas" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500">
+                  <option value="XII TKJ 1">XII TKJ 1</option>
+                  <option value="XII TKJ 2">XII TKJ 2</option>
+                  <option value="XII TKJ 3">XII TKJ 3</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Materi / Sesi</label>
+                <select id="presensi-materi" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500">
+                  <option value="VoIP Server Asterisk">VoIP Server Asterisk (ASJ)</option>
+                  <option value="Dual-WAN Load Balancing PCC">Load Balancing PCC (AIJ)</option>
+                  <option value="WireGuard & Port Knocking">WireGuard & Security (KJI)</option>
+                  <option value="Splicing & FTTH Lab">Splicing & FO Lab (TJBL)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">Catatan / Kesiapan Awal (Opsional)</label>
+              <textarea id="presensi-catatan" rows="2" placeholder="Catatan kesiapan alat atau nomor meja praktikum..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500"></textarea>
+            </div>
+
+            <button type="submit" id="btn-submit-presensi" class="w-full py-2.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-md">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Kirim Presensi Sekarang</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Form Logbook Hasil Praktikum -->
+        <div class="bg-cardbg border border-borderdark rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2 pb-3 border-b border-slate-800">
+            <i class="fa-solid fa-book-bookmark text-emerald-400 text-lg"></i>
+            <div>
+              <h3 class="text-base font-bold text-white">Laporan Hasil Praktikum (Logbook)</h3>
+              <p class="text-[11px] text-slate-400">Kirimkan ringkasan uji coba setelah menyelesaikan jobsheet</p>
+            </div>
+          </div>
+
+          <form id="form-logbook" onsubmit="handleLogbookSubmit(event)" class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Nama Siswa</label>
+                <input type="text" id="log-nama" required placeholder="Nama Anda" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+              </div>
+
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Kelas</label>
+                <select id="log-kelas" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                  <option value="XII TKJ 1">XII TKJ 1</option>
+                  <option value="XII TKJ 2">XII TKJ 2</option>
+                  <option value="XII TKJ 3">XII TKJ 3</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Jobsheet</label>
+                <select id="log-jobsheet" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                  <option value="JS-01">JS-01: VoIP Asterisk</option>
+                  <option value="JS-02">JS-02: Load Balancing PCC</option>
+                  <option value="JS-03">JS-03: WireGuard & Port Knock</option>
+                  <option value="JS-04">JS-04: Fiber Optic Splicing</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Status Keberhasilan</label>
+                <select id="log-status" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                  <option value="100% Berhasil">100% Berhasil Sempurna</option>
+                  <option value="Berhasil dengan Bantuan">Berhasil dengan Bantuan Guru</option>
+                  <option value="Ada Kendala">Belum Selesai / Ada Kendala</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">Ringkasan Hasil Pengujian</label>
+              <textarea id="log-hasil" rows="2" required placeholder="Contoh: Panggilan VoIP antar ekstensi 1001 dan 1002 berhasil dengan latency 12ms..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"></textarea>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">Kendala & Cara Mengatasi (Troubleshooting)</label>
+              <textarea id="log-kendala" rows="2" placeholder="Tuliskan jika ada kendala firewall, port, atau kabel putus..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"></textarea>
+            </div>
+
+            <button type="submit" id="btn-submit-logbook" class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-md">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Simpan Laporan Logbook</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= MODAL DETAIL MATERI ================= -->
+  <div id="materi-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cardbg border border-borderdark rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span id="modal-category-badge" class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+            Administrasi Server
+          </span>
+          <h3 id="modal-title" class="text-lg font-bold text-white">Judul Materi</h3>
+        </div>
+        <button onclick="closeMateriModal()" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        
+        <!-- Video Player Frame -->
+        <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800">
+          <iframe id="modal-video-frame" class="w-full h-full" src="" title="Video Pembelajaran" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-cyan-400"></i>Deskripsi & Teori Inti
+          </h4>
+          <p id="modal-desc" class="text-slate-300 text-xs md:text-sm leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-emerald-400"></i>Capaian Kompetensi Praktikum
+          </h4>
+          <ul id="modal-kompetensi-list" class="space-y-1.5 text-xs text-slate-300">
+            <!-- Rendered by JS -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-slate-800 bg-slate-900/50 flex items-center justify-between">
+        <span class="text-xs text-slate-400" id="modal-durasi">Durasi: 8 JP</span>
+        <div class="flex items-center gap-2">
+          <a id="modal-youtube-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-red-600/20 hover:bg-red-600/30 text-red-400 hover:text-red-300 border border-red-500/30 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all">
+            <i class="fa-brands fa-youtube text-red-500"></i>Tonton di YouTube
+          </a>
+          <button id="modal-btn-jobsheet" onclick="openJobsheetFromModal()" class="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white text-xs font-semibold rounded-xl flex items-center gap-2">
+            <i class="fa-solid fa-flask-vial"></i>Buka Jobsheet Praktik
+          </button>
+          <button onclick="closeMateriModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-borderdark bg-slate-950/80 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-slate-400">Konsentrasi Keahlian Teknik Komputer dan Jaringan (TKJ)</span>
+        <span>•</span>
+        <span>Kurikulum Merdeka SMK</span>
+      </div>
+      <div>
+        <span>Dibuat dengan ❤️ untuk Memajukan Pendidikan Vokasi Indonesia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CLIENT JAVASCRIPT LOGIC ================= -->
+  <script>
+    // Global State & Data Store
+    let materiData = [];
+    let jobsheetsData = [];
+    let kuisData = [];
+    let currentQuizAnswers = {};
+    let terminalMode = 'mikrotik'; // 'mikrotik' or 'linux'
+    let currentModalJobsheetId = 'JS-01';
+
+    // Mock Data Fallback (Mengambil data dari konfigurasi di bagian atas file)
+    const fallbackMateri = window.MATERI_CONFIG;
+
+    const fallbackJobsheets = [
+      {
+        id: "JS-01",
+        kodeMateri: "ASJ-01",
+        judul: "Jobsheet 1: Rancang Bangun Server VoIP Asterisk & Interkoneksi Softphone",
+        alokasiWaktu: "4 x 45 Menit",
+        tingkat: "Kelas XII TKJ",
+        alatBahan: [
+          "1 Unit PC Server / Virtual Machine (Debian 12 / Issabel PBX)",
+          "2 Unit Laptop / Smartphone Siswa (Client VoIP)",
+          "Aplikasi Softphone: MicroSIP (Windows) / Zoiper (Android/iOS)",
+          "Switch Manageable / Hub & Kabel UTP Cat6 Straight-through",
+          "Headset dengan Mikrofon untuk uji kualitas suara"
+        ],
+        topologiDeskripsi: "Server VoIP (IP 192.168.10.254/24) terhubung ke Switch. Client 1 (192.168.10.11 Ext 1001) dan Client 2 (192.168.10.12 Ext 1002).",
+        langkahKerja: [
+          "Persiapkan Virtual Machine Debian 12 dan pastikan IP statis 192.168.10.254/24.",
+          "Lakukan instalasi paket Asterisk: apt update && apt install asterisk -y.",
+          "Edit konfigurasi akun SIP di file /etc/asterisk/sip.conf dengan menambahkan context [1001] dan [1002].",
+          "Tentukan context dialplan pada /etc/asterisk/extensions.conf dengan sintaks exten => 1001,1,Dial(SIP/1001,20) dan exten => 1002,1,Dial(SIP/1002,20).",
+          "Restart service Asterisk: systemctl restart asterisk, lalu masuk console: asterisk -rvvv.",
+          "Jalankan command 'sip show peers' di CLI Asterisk untuk verifikasi status client terdaftar.",
+          "Lakukan dial panggilan dari Client 1001 ke 1002 dan lakukan pengujian kejelasan audio dua arah."
+        ],
+        troubleshooting: [
+          "Jika status unmonitored/offline: Periksa firewall port UDP 5060 dan UDP range 10000-20000 (RTP).",
+          "Jika panggilan nyambung tapi suara tidak terdengar: Periksa codec yang diizinkan (allow=ulaw & allow=alaw) pada sip.conf."
+        ]
+      },
+      {
+        id: "JS-02",
+        kodeMateri: "AIJ-02",
+        judul: "Jobsheet 2: Konfigurasi Dual-WAN Load Balancing PCC & Failover di MikroTik",
+        alokasiWaktu: "4 x 45 Menit",
+        tingkat: "Kelas XII TKJ",
+        alatBahan: [
+          "1 Routerboard MikroTik (Seri hEX / RB750Gr3 / RB951)",
+          "2 Sumber Internet ISP (ISP-A ether1 & ISP-B ether2)",
+          "1 PC / Laptop Praktikan (ether3 - LAN)",
+          "Software MikroTik Winbox v3.40+ & Kabel UTP Patchcord"
+        ],
+        topologiDeskripsi: "MikroTik RB750: ether1 -> ISP 1 (192.168.1.0/24), ether2 -> ISP 2 (192.168.2.0/24), ether3 -> Local LAN (10.10.10.1/24).",
+        langkahKerja: [
+          "Reset konfigurasi default MikroTik tanpa default configuration.",
+          "Beri nama interface: ether1-ISP1, ether2-ISP2, ether3-LAN.",
+          "Setting IP Address pada setiap interface sesuai topologi.",
+          "Konfigurasi IP Firewall NAT: chain=srcnat out-interface=ether1-ISP1 action=masquerade, ulangi untuk ISP2.",
+          "Buat Mangle PCC: Buat 2 rule classifier 'both addresses and ports' 2/0 dan 2/1 dengan action mark-connection.",
+          "Buat Mangle Mark-Routing untuk mengarahkan traffic mark koneksi ke tabel routing masing-masing (ke_ISP1 & ke_ISP2).",
+          "Tambahkan IP Route default 0.0.0.0/0 gateway ISP-1 routing-mark=ke_ISP1 dan ISP-2 routing-mark=ke_ISP2.",
+          "Tambahkan failover recursive / check-gateway=ping pada route utama.",
+          "Buka speedtest / YouTube di client LAN, amati pembagian traffic di menu Interfaces Graph."
+        ],
+        troubleshooting: [
+          "Website perbankan/HTTPS sering logout otomatis: Ganti classifier PCC dari 'both-addresses-and-ports' menjadi 'both-addresses' atau 'src-address'."
+        ]
+      },
+      {
+        id: "JS-03",
+        kodeMateri: "KJI-03",
+        judul: "Jobsheet 3: Implementasi Port Knocking & WireGuard Tunnel Security",
+        alokasiWaktu: "4 x 45 Menit",
+        tingkat: "Kelas XII TKJ",
+        alatBahan: [
+          "1 Router MikroTik RouterOS v7.x (Mendukung WireGuard)",
+          "1 PC Siswa sebagai Remote Administrator",
+          "Aplikasi WireGuard Client for Windows / Mobile",
+          "Software Nmap / Port Scanner & Wireshark"
+        ],
+        topologiDeskripsi: "Router MikroTik diakses dari public/untrusted network. Port 8291 (Winbox) di-drop total kecuali IP client telah melakukan ketukan (knock) ke port urutan 7000 lalu 8000.",
+        langkahKerja: [
+          "Buka IP -> Firewall -> Filter Rules.",
+          "Buat rule 1: chain=input protocol=tcp dst-port=7000 action=add-src-to-address-list address-list=knock_step1 timeout=15s.",
+          "Buat rule 2: chain=input protocol=tcp dst-port=8000 src-address-list=knock_step1 action=add-src-to-address-list address-list=admin_allowed timeout=1h.",
+          "Buat rule 3: chain=input protocol=tcp dst-port=8291 src-address-list=admin_allowed action=accept.",
+          "Buat rule 4: chain=input protocol=tcp dst-port=8291 action=drop (Letakkan di bawah rule accept).",
+          "Uji koneksi Winbox: Pastikan ditolak saat belum knock.",
+          "Kirim packet knocking dengan browser / Nmap / PuTTY, lalu koneksikan Winbox kembali hingga berhasil masuk.",
+          "Konfigurasi WireGuard Interface pada ROS v7, generate keypair, setting IP peer, dan uji secure tunnel."
+        ],
+        troubleshooting: [
+          "Jika terkunci dari router: Masuk melalui MAC Telnet / Safe Mode pada interface lokal ether terisolasi."
+        ]
+      },
+      {
+        id: "JS-04",
+        kodeMateri: "TJBL-04",
+        judul: "Jobsheet 4: Terminasi & Fusion Splicing Kabel Fiber Optic serta Uji Redaman OPM",
+        alokasiWaktu: "4 x 45 Menit",
+        tingkat: "Kelas XII TKJ",
+        alatBahan: [
+          "1 Unit Fusion Splicer (Comway / Fujikura / DVP)",
+          "1 Unit Fiber Cleaver & Fiber Stripper (Miller 3 lubang)",
+          "Optical Power Meter (OPM) & Visual Fault Locator (VFL 20mW)",
+          "Kabel Dropcore FO 1 Core & Pigtail SC/UPC",
+          "Protection Sleeve (Ukuran 60mm), Alkohol 95%, dan Tisu Optik Bebas Debu"
+        ],
+        topologiDeskripsi: "Penyambungan kabel drop core dari ODP ke kabel pigtail roset, dilanjutkan pengukuran redaman total pada panjang gelombang 1310nm / 1490nm.",
+        langkahKerja: [
+          "Gunakan kacamata safety K3. Dilarang melihat langsung ke ujung konektor serat optik aktif!",
+          "Kupas jaket pelindung luar dropcore sepanjang 5 cm menggunakan drop cable stripper.",
+          "Kupas lapisan buffer coating 250um menggunakan stripper Miller lubang terkecil sepanjang 3 cm.",
+          "Bersihkan core kaca menggunakan tisu khusus yang dibasahi alkohol kadar 95% sampai berbunyi 'decit'.",
+          "Masukkan protection sleeve ke salah satu ujung serat.",
+          "Potong serat kaca dengan Fiber Cleaver pada posisi panjang potong 10-12 mm secara presisi.",
+          "Letakkan kedua ujung serat ke V-Groove Fusion Splicer, tutup penutup pelindung, dan tekan tombol AUTO SPLICE.",
+          "Periksa estimasi loss pada layar splicer (Wajib < 0.03 dB). Jika > 0.05 dB, ulangi pemotongan.",
+          "Geser protection sleeve ke area sambungan, masukkan ke heating chamber untuk pemanasan.",
+          "Lakukan pengukuran daya optik dengan OPM dan pastikan nilai redaman masuk rentang standar (-15 dBm s/d -22 dBm)."
+        ],
+        troubleshooting: [
+          "Splicer menampilkan error 'Angle error' atau 'Fiber face bad': Penyebab utama adalah mata pisau cleaver kotor atau serat patah saat ditarik. Bersihkan pisau cleaver."
+        ]
+      }
+    ];
+
+    const fallbackKuis = [
+      {
+        id: 1,
+        soal: "Protokol yang bertugas melakukan inisiasi, modifikasi, dan pemutusan sesi komunikasi suara / video pada teknologi VoIP adalah...",
+        pilihan: [
+          "A. RTP (Real-time Transport Protocol)",
+          "B. SIP (Session Initiation Protocol)",
+          "C. RTSP (Real Time Streaming Protocol)",
+          "D. ICMP (Internet Control Message Protocol)",
+          "E. SNMP (Simple Network Management Protocol)"
+        ],
+        kunci: 1,
+        pembahasan: "SIP (Session Initiation Protocol) adalah protokol pensinyalan pada layer aplikasi yang berfungsi membangun, memodifikasi, dan mengakhiri sesi multimedia seperti panggilan telepon VoIP."
+      },
+      {
+        id: 2,
+        soal: "Pada MikroTik RouterOS, konfigurasi Load Balancing metode PCC (Per Connection Classifier) dengan opsi 'both-addresses-and-ports' 3/1 berarti...",
+        pilihan: [
+          "A. Membagi traffic menjadi 3 jalur dan memilih urutan index ke-1 berdasarkan kombinasi IP dan Port",
+          "B. Menghapus 3 koneksi dari 1 interface secara berkala",
+          "C. Mengalokasikan 30% bandwidth untuk ISP pertama",
+          "D. Mengizinkan 3 user mengakses port 1 secara bersamaan",
+          "E. Menggabungkan 3 modem USB menjadi 1 IP Address"
+        ],
+        kunci: 0,
+        pembahasan: "Dalam PCC, angka '3' adalah pembagi (total pembagian stream/link) dan '1' adalah sisa bagi (remainder/index) yang diidentifikasi dari kombinasi source & destination IP serta port."
+      },
+      {
+        id: 3,
+        soal: "Fitur keamanan pada MikroTik yang memanfaatkan port knocking bertujuan untuk...",
+        pilihan: [
+          "A. Meningkatkan kecepatan transfer data wireless",
+          "B. Menyembunyikan port sensitif (seperti Winbox/SSH) hingga client mengirimkan urutan paket ke port tertentu",
+          "C. Memutus koneksi internet seluruh client yang mendownload torrent",
+          "D. Mengubah IP Public menjadi IP Private secara acak",
+          "E. Menggandakan MAC Address kartu jaringan"
+        ],
+        kunci: 1,
+        pembahasan: "Port Knocking adalah teknik keamanan di mana port layanan (misal Winbox 8291 / SSH 22) tetap tertutup/drop bagi publik, dan baru dibuka dinamis ke IP pengirim setelah menerima urutan ketukan paket TCP/UDP ke port rahasia."
+      },
+      {
+        id: 4,
+        soal: "Alat laboratorium Fiber Optic yang berfungsi mengukur daya redaman sinyal optik dalam satuan dBm atau Watt adalah...",
+        pilihan: [
+          "A. Visual Fault Locator (VFL)",
+          "B. Optical Power Meter (OPM)",
+          "C. Fiber Cleaver",
+          "D. Fusion Splicer",
+          "E. Optical Termination Box (OTB)"
+        ],
+        kunci: 1,
+        pembahasan: "OPM (Optical Power Meter) digunakan untuk mengukur redaman dan intensitas daya cahaya pada kabel serat optik. Sedangkan VFL menggunakan sinar laser merah untuk mencari keretakan/bending serat secara visual."
+      },
+      {
+        id: 5,
+        soal: "Berapakah batas nilai redaman (loss) maksimal yang direkomendasikan standar ITU-T untuk satu titik sambungan fusi (fusion splice) kabel single-mode?",
+        pilihan: [
+          "A. 1.5 dB",
+          "B. 0.5 dB",
+          "C. 0.03 dB - 0.05 dB",
+          "D. 10 dB",
+          "E. 0.25 dB"
+        ],
+        kunci: 2,
+        pembahasan: "Penyambungan fusi (fusion splice) yang presisi dan berkualitas tinggi memiliki batas redaman ideal di bawah 0.03 dB hingga maksimal 0.05 dB agar tidak mengurangi kualitas sinyal transmisi jarak jauh."
+      }
+    ];
+
+    // Inisialisasi Aplikasi Saat Halaman Selesai Dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      initData();
+      renderTerminalShortcuts();
+      calculateSubnet();
+      calculateFOLoss();
+      setupTerminalInputListener();
+    });
+
+    function initData() {
+      // Periksa apakah berjalan di Google Apps Script environment
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(data => {
+          materiData = data || fallbackMateri;
+          renderMateriCards(materiData);
+        }).getMateriData();
+
+        google.script.run.withSuccessHandler(data => {
+          jobsheetsData = data || fallbackJobsheets;
+          loadSelectedJobsheet();
+        }).getJobsheetsData();
+
+        google.script.run.withSuccessHandler(data => {
+          kuisData = data || fallbackKuis;
+          renderQuiz();
+        }).getKuisData();
+      } else {
+        // Standalone browser mode
+        materiData = fallbackMateri;
+        jobsheetsData = fallbackJobsheets;
+        kuisData = fallbackKuis;
+        renderMateriCards(materiData);
+        loadSelectedJobsheet();
+        renderQuiz();
+      }
+    }
+
+    // ================= TAB NAVIGATION =================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      const activeTab = document.getElementById(`tab-${tabId}`);
+      if (activeTab) {
+        activeTab.classList.remove('hidden');
+      }
+
+      // Update Nav Buttons Style
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-cyan-400', 'bg-cyan-500/10', 'border', 'border-cyan-500/30');
+        btn.classList.add('text-slate-300');
+      });
+
+      const activeNavBtn = document.getElementById(`nav-${tabId}`);
+      if (activeNavBtn) {
+        activeNavBtn.classList.remove('text-slate-300');
+        activeNavBtn.classList.add('text-cyan-400', 'bg-cyan-500/10', 'border', 'border-cyan-500/30');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // ================= NOTIFICATION TOAST =================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      const colors = {
+        success: 'border-emerald-500/50 bg-slate-900/95 text-emerald-300',
+        error: 'border-rose-500/50 bg-slate-900/95 text-rose-300',
+        info: 'border-cyan-500/50 bg-slate-900/95 text-cyan-300'
+      };
+
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-circle-info text-cyan-400'
+      };
+
+      toast.className = `p-4 rounded-xl border ${colors[type]} shadow-xl flex items-center gap-3 text-xs font-medium transform transition-all duration-300 pointer-events-auto`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type]} text-base"></i>
+        <span>${message}</span>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // ================= MODUL TEORI SECTION =================
+    function renderMateriCards(list) {
+      const grid = document.getElementById('materi-grid');
+      if (!list || list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center text-slate-400">
+            <i class="fa-solid fa-box-open text-4xl mb-3 block text-slate-600"></i>
+            Tidak ada modul yang cocok dengan kriteria pencarian.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(m => {
+        return `
+          <div class="bg-cardbg border border-borderdark hover:border-cyan-500/40 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group shadow-lg">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                  ${m.kategori}
+                </span>
+                <span class="text-[11px] text-slate-400 font-mono">
+                  <i class="fa-regular fa-clock mr-1"></i>${m.durasi}
+                </span>
+              </div>
+
+              <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
+                ${m.judul}
+              </h3>
+
+              <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed">
+                ${m.deskripsi}
+              </p>
+
+              <div class="pt-2">
+                <div class="text-[11px] font-semibold text-slate-300 mb-1.5 flex items-center gap-1.5">
+                  <i class="fa-solid fa-list-check text-cyan-400 text-xs"></i>Target Kompetensi:
+                </div>
+                <ul class="text-[11px] text-slate-400 space-y-1 pl-3">
+                  ${m.kompetensi.slice(0, 2).map(k => `<li class="list-disc leading-tight">${k}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-5 mt-4 border-t border-slate-800 flex items-center justify-between gap-2">
+              <button onclick="openMateriModal('${m.id}')" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-play text-[10px]"></i>Buka Video & Teori
+              </button>
+              <button onclick="openJobsheetDirect('${m.jobsheetId}')" title="Buka Jobsheet Terkait" class="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 transition-colors">
+                <i class="fa-solid fa-flask-vial"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterMateriList() {
+      const search = document.getElementById('materi-search').value.toLowerCase();
+      const category = document.getElementById('materi-category-filter').value;
+
+      const filtered = materiData.filter(m => {
+        const matchesSearch = m.judul.toLowerCase().includes(search) || m.deskripsi.toLowerCase().includes(search);
+        const matchesCategory = category === 'ALL' || m.kategori.includes(category);
+        return matchesSearch && matchesCategory;
+      });
+
+      renderMateriCards(filtered);
+    }
+
+    function filterAndOpenMateri(cat) {
+      switchTab('materi');
+      document.getElementById('materi-category-filter').value = cat;
+      filterMateriList();
+    }
+
+    // Modal Materi Video & Info
+    function openMateriModal(id) {
+      const materi = materiData.find(m => m.id === id);
+      if (!materi) return;
+
+      currentModalJobsheetId = materi.jobsheetId;
+      document.getElementById('modal-title').textContent = materi.judul;
+      document.getElementById('modal-category-badge').textContent = materi.kategori;
+      document.getElementById('modal-desc').textContent = materi.deskripsi;
+      document.getElementById('modal-durasi').textContent = `Alokasi: ${materi.durasi}`;
+      document.getElementById('modal-video-frame').src = materi.videoUrl;
+
+      const ytLink = document.getElementById('modal-youtube-link');
+      if (ytLink && materi.videoUrl) {
+        ytLink.href = materi.videoUrl.replace('/embed/', '/watch?v=');
+      }
+
+      const listEl = document.getElementById('modal-kompetensi-list');
+      listEl.innerHTML = materi.kompetensi.map(k => `
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-check text-emerald-400 mt-1 text-[10px]"></i>
+          <span>${k}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('materi-modal').classList.remove('hidden');
+    }
+
+    function closeMateriModal() {
+      document.getElementById('materi-modal').classList.add('hidden');
+      document.getElementById('modal-video-frame').src = ''; // stop video playback
+    }
+
+    function openJobsheetFromModal() {
+      closeMateriModal();
+      openJobsheetDirect(currentModalJobsheetId);
+    }
+
+    function openJobsheetDirect(jsId) {
+      switchTab('jobsheet');
+      document.getElementById('select-jobsheet').value = jsId;
+      loadSelectedJobsheet();
+    }
+
+    // ================= JOBSHEET LAB SECTION =================
+    function loadSelectedJobsheet() {
+      const selectedId = document.getElementById('select-jobsheet').value;
+      const js = jobsheetsData.find(j => j.id === selectedId) || jobsheetsData[0];
+      if (!js) return;
+
+      const container = document.getElementById('jobsheet-detail-container');
+      container.innerHTML = `
+        <!-- Header Info Jobsheet -->
+        <div class="space-y-2 pb-5 border-b border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              ${js.id}
+            </span>
+            <span class="text-xs text-slate-400 font-mono">
+              <i class="fa-regular fa-clock mr-1"></i>${js.alokasiWaktu}
+            </span>
+            <span class="text-xs text-slate-400">
+              <i class="fa-solid fa-graduation-cap mr-1"></i>${js.tingkat}
+            </span>
+          </div>
+          <h2 class="text-xl md:text-2xl font-bold text-white">
+            ${js.judul}
+          </h2>
+        </div>
+
+        <!-- Topologi & Addressing -->
+        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <h4 class="text-xs font-bold text-cyan-400 flex items-center gap-2">
+            <i class="fa-solid fa-diagram-project"></i>Topologi & Skenario Lab
+          </h4>
+          <p class="text-xs text-slate-300 leading-relaxed font-mono">
+            ${js.topologiDeskripsi}
+          </p>
+        </div>
+
+        <!-- Alat dan Bahan Interaktif (Checklist) -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-toolbox text-amber-400"></i>Alat dan Bahan Laboratorium (Checklist Persiapan):
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+            ${js.alatBahan.map((item, idx) => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 cursor-pointer select-none">
+                <input type="checkbox" class="w-4 h-4 rounded text-emerald-500 focus:ring-0 bg-slate-800 border-slate-700">
+                <span class="text-slate-300">${item}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Langkah Kerja Terstruktur -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-terminal text-cyan-400"></i>Langkah Kerja Praktikum:
+          </h4>
+          <div class="space-y-3">
+            ${js.langkahKerja.map((step, idx) => `
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+                <span class="w-6 h-6 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                  ${idx + 1}
+                </span>
+                <div class="text-xs text-slate-200 leading-relaxed font-mono flex-grow">
+                  ${formatCommandSnippet(step)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Troubleshooting Box -->
+        <div class="p-4 rounded-xl bg-rose-950/20 border border-rose-500/30 space-y-2">
+          <h4 class="text-xs font-bold text-rose-400 flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation"></i>Troubleshooting & Masalah Umum:
+          </h4>
+          <ul class="text-xs text-slate-300 space-y-1.5 pl-4 list-disc">
+            ${js.troubleshooting.map(t => `<li>${t}</li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- Action: Direct to Logbook -->
+        <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800">
+          <span class="text-xs text-slate-400">Sudah selesai melakukan pengujian? Catat di logbook.</span>
+          <button onclick="fillLogbookForCurrentJobsheet('${js.id}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-semibold text-xs flex items-center gap-2 shadow-md">
+            <i class="fa-solid fa-file-signature"></i>
+            Isi Laporan Logbook Praktikum Ini
+          </button>
+        </div>
+      `;
+    }
+
+    function formatCommandSnippet(text) {
+      // Highlight inline command-like texts
+      return text.replace(/(apt update.*|systemctl.*|ip address.*|ip firewall.*|exten =>.*|sip show.*)/g, '<span class="text-cyan-300 bg-slate-950 px-2 py-0.5 rounded border border-cyan-500/20">$1</span>');
+    }
+
+    function fillLogbookForCurrentJobsheet(jsId) {
+      switchTab('presensi');
+      document.getElementById('log-jobsheet').value = jsId;
+      document.getElementById('form-logbook').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ================= CLI SIMULATOR SECTION =================
+    const terminalShortcuts = {
+      mikrotik: [
+        { label: 'ip address print', cmd: 'ip address print' },
+        { label: 'ip route print', cmd: 'ip route print' },
+        { label: 'system resource print', cmd: 'system resource print' },
+        { label: 'interface print', cmd: 'interface print' },
+        { label: 'ping 8.8.8.8', cmd: 'ping 8.8.8.8' },
+        { label: 'ip firewall filter print', cmd: 'ip firewall filter print' },
+        { label: 'help', cmd: 'help' }
+      ],
+      linux: [
+        { label: 'ip a', cmd: 'ip a' },
+        { label: 'systemctl status asterisk', cmd: 'systemctl status asterisk' },
+        { label: 'systemctl status nginx', cmd: 'systemctl status nginx' },
+        { label: 'cat /etc/asterisk/sip.conf', cmd: 'cat /etc/asterisk/sip.conf' },
+        { label: 'ping 1.1.1.1', cmd: 'ping 1.1.1.1' },
+        { label: 'uname -a', cmd: 'uname -a' },
+        { label: 'help', cmd: 'help' }
+      ]
+    };
+
+    function setTerminalMode(mode) {
+      terminalMode = mode;
+      const btnMikrotik = document.getElementById('term-mode-mikrotik');
+      const btnLinux = document.getElementById('term-mode-linux');
+      const label = document.getElementById('term-prompt-label');
+      const title = document.getElementById('term-window-title');
+
+      if (mode === 'mikrotik') {
+        btnMikrotik.className = 'px-3 py-1.5 rounded-lg font-semibold bg-purple-600 text-white transition-all';
+        btnLinux.className = 'px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition-all';
+        label.textContent = '[admin@MikroTik-LabXII] >';
+        label.className = 'text-purple-400 font-semibold select-none whitespace-nowrap';
+        title.textContent = 'admin@MikroTik-LabXII (RouterOS v7.12)';
+      } else {
+        btnLinux.className = 'px-3 py-1.5 rounded-lg font-semibold bg-cyan-600 text-white transition-all';
+        btnMikrotik.className = 'px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition-all';
+        label.textContent = 'root@debian-server-tkj:~#';
+        label.className = 'text-cyan-400 font-semibold select-none whitespace-nowrap';
+        title.textContent = 'root@debian-server-tkj: /home/tkj (Debian GNU/Linux 12 bookworm)';
+      }
+
+      printToTerminal(`\nSwitched system mode to: ${mode.toUpperCase()}`);
+      renderTerminalShortcuts();
+    }
+
+    function renderTerminalShortcuts() {
+      const container = document.getElementById('quick-commands-container');
+      const list = terminalShortcuts[terminalMode] || [];
+      container.innerHTML = list.map(item => `
+        <button onclick="runShortcutCommand('${item.cmd}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-cyan-500 transition-colors">
+          ${item.label}
+        </button>
+      `).join('');
+    }
+
+    function setupTerminalInputListener() {
+      const input = document.getElementById('term-input');
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          executeTerminalCommand();
+        }
+      });
+    }
+
+    function runShortcutCommand(cmd) {
+      document.getElementById('term-input').value = cmd;
+      executeTerminalCommand();
+    }
+
+    function executeTerminalCommand() {
+      const input = document.getElementById('term-input');
+      const rawCmd = input.value.trim();
+      if (!rawCmd) return;
+
+      const prompt = terminalMode === 'mikrotik' ? '[admin@MikroTik-LabXII] >' : 'root@debian-server-tkj:~#';
+      printToTerminal(`<span class="${terminalMode === 'mikrotik' ? 'text-purple-400' : 'text-cyan-400'} font-bold">${prompt}</span> ${escapeHtml(rawCmd)}`);
+      
+      input.value = '';
+
+      // Process Output
+      const response = processCommand(rawCmd.toLowerCase(), rawCmd);
+      if (response !== null) {
+        printToTerminal(response);
+      }
+    }
+
+    function processCommand(cmdLower, originalCmd) {
+      if (cmdLower === 'clear') {
+        clearTerminal();
+        return null;
+      }
+
+      if (cmdLower === 'help' || cmdLower === '?') {
+        if (terminalMode === 'mikrotik') {
+          return `<div class="text-yellow-300">
+Daftar Perintah MikroTik RouterOS Tersedia:
+- <span class="text-white">ip address print</span> : Menampilkan IP address terpasang
+- <span class="text-white">ip address add address=... interface=...</span> : Menambah IP interface
+- <span class="text-white">ip route print</span> : Menampilkan tabel routing default & OSPF
+- <span class="text-white">interface print</span> : Menampilkan daftar ethernet port (ether1-ether5)
+- <span class="text-white">system resource print</span> : Cek CPU load, RAM, uptime
+- <span class="text-white">ip firewall filter print</span> : Menampilkan rule firewall
+- <span class="text-white">ping 8.8.8.8</span> : Uji konektivitas gateway/internet
+- <span class="text-white">system reboot</span> : Simulasi restart router
+- <span class="text-white">clear</span> : Bersihkan layar terminal
+          </div>`;
+        } else {
+          return `<div class="text-yellow-300">
+Daftar Perintah Linux Debian Tersedia:
+- <span class="text-white">ip a</span> atau <span class="text-white">ifconfig</span> : Menampilkan konfigurasi interface jaringan
+- <span class="text-white">systemctl status asterisk</span> : Cek status service VoIP Asterisk
+- <span class="text-white">systemctl status nginx</span> : Cek status service Web Server Nginx
+- <span class="text-white">cat /etc/asterisk/sip.conf</span> : Membaca file konfigurasi SIP Asterisk
+- <span class="text-white">cat /etc/network/interfaces</span> : Cek konfigurasi IP statis Debian
+- <span class="text-white">asterisk -rvvv</span> : Masuk ke Asterisk CLI console
+- <span class="text-white">ping 1.1.1.1</span> : Tes koneksi internet
+- <span class="text-white">uname -a</span> : Informasi kernel Linux
+- <span class="text-white">whoami</span> : Cek user yang sedang login
+- <span class="text-white">clear</span> : Bersihkan layar
+          </div>`;
+        }
+      }
+
+      // MikroTik RouterOS Logic
+      if (terminalMode === 'mikrotik') {
+        if (cmdLower.includes('ip address print')) {
+          return `<div class="text-slate-300">
+Flags: X - disabled, I - invalid, D - dynamic 
+ #   ADDRESS            NETWORK         INTERFACE
+ 0   192.168.1.100/24   192.168.1.0     ether1-ISP1
+ 1   192.168.2.100/24   192.168.2.0     ether2-ISP2
+ 2   10.10.10.1/24      10.10.10.0      ether3-LAN
+ 3   172.16.1.1/30      172.16.1.0      wireguard1
+          </div>`;
+        }
+        if (cmdLower.startsWith('ip address add')) {
+          return `<div class="text-emerald-400">OK: IP Address berhasil ditambahkan ke interface target!</div>`;
+        }
+        if (cmdLower.includes('ip route print')) {
+          return `<div class="text-slate-300">
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT, s - STATIC, o - OSPF
+Columns: DST-ADDRESS, GATEWAY, DISTANCE, ROUTING-MARK
+#     DST-ADDRESS      GATEWAY       DISTANCE  ROUTING-MARK
+0 A s 0.0.0.0/0        192.168.1.1          1  ke_ISP1
+1 A s 0.0.0.0/0        192.168.2.1          1  ke_ISP2
+2 A c 10.10.10.0/24    ether3-LAN           0
+3 A o 10.20.0.0/16     172.16.1.2         110
+          </div>`;
+        }
+        if (cmdLower.includes('interface print')) {
+          return `<div class="text-slate-300">
+Flags: R - RUNNING
+ #   NAME           TYPE       ACTUAL-MTU  MAC-ADDRESS
+ 0 R ether1-ISP1    ether            1500  48:8F:5A:11:22:01
+ 1 R ether2-ISP2    ether            1500  48:8F:5A:11:22:02
+ 2 R ether3-LAN     ether            1500  48:8F:5A:11:22:03
+ 3   ether4         ether            1500  48:8F:5A:11:22:04
+ 4 R wireguard1     wireguard        1420  
+          </div>`;
+        }
+        if (cmdLower.includes('system resource print')) {
+          return `<div class="text-slate-300">
+                   uptime: 4d18h22m50s
+                  version: 7.12.1 (stable)
+               build-time: 2024-10-15
+              free-memory: 214.5MiB
+             total-memory: 256.0MiB
+                      cpu: MIPS 24Kc V7.4
+                cpu-count: 1
+            cpu-frequency: 850MHz
+                 cpu-load: 8%
+           free-hdd-space: 8.2MiB
+          total-hdd-space: 16.0MiB
+          </div>`;
+        }
+        if (cmdLower.includes('ip firewall filter print')) {
+          return `<div class="text-slate-300">
+Flags: X - disabled, I - invalid; D - dynamic 
+ 0  ;;; Accept established & related
+    chain=input action=accept connection-state=established,related
+ 1  ;;; Port Knocking Step 1 (Port 7000)
+    chain=input action=add-src-to-address-list protocol=tcp dst-port=7000 address-list=knock_step1 timeout=15s
+ 2  ;;; Port Knocking Step 2 (Port 8000)
+    chain=input action=add-src-to-address-list protocol=tcp dst-port=8000 src-address-list=knock_step1 address-list=admin_allowed timeout=1h
+ 3  ;;; Allow Winbox for Knocked Admins
+    chain=input action=accept protocol=tcp dst-port=8291 src-address-list=admin_allowed
+ 4  ;;; Drop public Winbox
+    chain=input action=drop protocol=tcp dst-port=8291
+          </div>`;
+        }
+        if (cmdLower.startsWith('ping')) {
+          return `<div class="text-emerald-400">
+  SEQ HOST                                     SIZE TTL TIME  STATUS
+    0 8.8.8.8                                    56  116 14ms
+    1 8.8.8.8                                    56  116 12ms
+    2 8.8.8.8                                    56  116 15ms
+    sent=3 received=3 packet-loss=0% min-rtt=12ms avg-rtt=13ms max-rtt=15ms
+          </div>`;
+        }
+        if (cmdLower.includes('reboot')) {
+          return `<div class="text-yellow-400 font-bold">Router will be rebooted in 5 seconds... System halted. [Simulasi Reboot Selesai]</div>`;
+        }
+      }
+
+      // Linux Debian Logic
+      if (terminalMode === 'linux') {
+        if (cmdLower === 'ip a' || cmdLower === 'ifconfig') {
+          return `<div class="text-slate-300">
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default
+    inet 127.0.0.1/8 scope host lo
+2: ens33: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UP group default
+    inet 192.168.10.254/24 brd 192.168.10.255 scope global ens33
+          </div>`;
+        }
+        if (cmdLower.includes('systemctl status asterisk')) {
+          return `<div class="text-emerald-400">
+● asterisk.service - Asterisk PBX
+     Loaded: loaded (/lib/systemd/system/asterisk.service; enabled)
+     Active: <span class="font-bold text-green-300">active (running)</span> since Thu 2024-11-07 08:00:15 WIB; 2h 45min ago
+   Main PID: 1205 (asterisk)
+      Tasks: 42 (limit: 4660)
+     Memory: 68.2M
+     CGroup: /system.slice/asterisk.service
+             └─1205 /usr/sbin/asterisk -g -f -p -U asterisk
+          </div>`;
+        }
+        if (cmdLower.includes('systemctl status nginx')) {
+          return `<div class="text-emerald-400">
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/lib/systemd/system/nginx.service; enabled)
+     Active: <span class="font-bold text-green-300">active (running)</span>; Port 80, 443 LISTEN
+          </div>`;
+        }
+        if (cmdLower.includes('sip.conf')) {
+          return `<div class="text-slate-300">
+[general]
+context=default
+allowguest=no
+udpbindaddr=0.0.0.0:5060
+disallow=all
+allow=ulaw
+allow=alaw
+
+[1001]
+type=friend
+host=dynamic
+secret=tkj12345
+context=tkj-internal
+
+[1002]
+type=friend
+host=dynamic
+secret=tkj12345
+context=tkj-internal
+          </div>`;
+        }
+        if (cmdLower.includes('asterisk -rvvv')) {
+          return `<div class="text-cyan-300">
+Asterisk 20.5.0, Copyright (C) 1999 - 2024, Digium, Inc. and others.
+=========================================================================
+Connected to Asterisk 20.5.0 currently running on debian-server-tkj (pid = 1205)
+debian-server-tkj*CLI&gt;
+<span class="text-emerald-400">Client SIP [1001] registered at IP 192.168.10.11:5060 (MicroSIP Windows)</span>
+<span class="text-emerald-400">Client SIP [1002] registered at IP 192.168.10.12:5060 (Zoiper Android)</span>
+          </div>`;
+        }
+        if (cmdLower.includes('uname')) {
+          return `<div class="text-slate-300">Linux debian-server-tkj 6.1.0-18-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.76-1 x86_64 GNU/Linux</div>`;
+        }
+        if (cmdLower === 'whoami') {
+          return `<div class="text-slate-300 font-bold">root</div>`;
+        }
+        if (cmdLower.startsWith('ping')) {
+          return `<div class="text-emerald-400">
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=57 time=14.2 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=57 time=13.8 ms
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+          </div>`;
+        }
+      }
+
+      // Default unrecognized command
+      return `<div class="text-rose-400">Command not found: '<span class="text-white">${escapeHtml(originalCmd)}</span>'. Ketik '<span class="text-yellow-400 font-bold">help</span>' untuk melihat perintah yang tersedia.</div>`;
+    }
+
+    function printToTerminal(htmlContent) {
+      const screen = document.getElementById('terminal-screen');
+      const div = document.createElement('div');
+      div.innerHTML = htmlContent;
+      screen.appendChild(div);
+      screen.scrollTop = screen.scrollHeight;
+    }
+
+    function clearTerminal() {
+      const screen = document.getElementById('terminal-screen');
+      screen.innerHTML = `
+        <div class="text-cyan-400">
+          ========================================================================<br>
+          VIRTUAL NETWORK CLI SIMULATOR - LAB XII TKJ [SCREEN CLEARED]<br>
+          Ketik '<span class="text-yellow-400 font-bold">help</span>' untuk melihat daftar perintah.<br>
+          ========================================================================
+        </div>
+      `;
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // ================= TOOLKIT & CALCULATORS =================
+    function calculateSubnet() {
+      const ipStr = document.getElementById('calc-ip').value.trim();
+      const cidr = parseInt(document.getElementById('calc-cidr').value);
+
+      const ipParts = ipStr.split('.').map(Number);
+      if (ipParts.length !== 4 || ipParts.some(p => isNaN(p) || p < 0 || p > 255)) {
+        showToast('Format IP Address tidak valid! (contoh: 192.168.10.75)', 'error');
+        return;
+      }
+
+      // Bitwise calculations
+      const ipNum = (ipParts[0] << 24) | (ipParts[1] << 16) | (ipParts[2] << 8) | ipParts[3];
+      const maskNum = cidr === 0 ? 0 : (~0 << (32 - cidr)) >>> 0;
+      const netNum = (ipNum & maskNum) >>> 0;
+      const bcastNum = (netNum | (~maskNum >>> 0)) >>> 0;
+
+      const numToIp = (num) => [
+        (num >>> 24) & 255,
+        (num >>> 16) & 255,
+        (num >>> 8) & 255,
+        num & 255
+      ].join('.');
+
+      const wildcardNum = (~maskNum) >>> 0;
+      const totalHosts = Math.pow(2, 32 - cidr);
+      const usableHosts = cidr >= 31 ? 0 : totalHosts - 2;
+
+      const firstHost = numToIp(netNum + 1);
+      const lastHost = numToIp(bcastNum - 1);
+
+      document.getElementById('res-net-id').textContent = numToIp(netNum);
+      document.getElementById('res-bcast-id').textContent = numToIp(bcastNum);
+      document.getElementById('res-netmask').textContent = numToIp(maskNum);
+      document.getElementById('res-usable-range').textContent = cidr >= 31 ? 'Point-to-Point / Tanpa Host Biasa' : `${firstHost} - ${lastHost}`;
+      document.getElementById('res-total-hosts').textContent = `${usableHosts} Host Valid`;
+      document.getElementById('res-wildcard').textContent = numToIp(wildcardNum);
+    }
+
+    function calculateFOLoss() {
+      const length = parseFloat(document.getElementById('fo-length').value) || 0;
+      const splices = parseInt(document.getElementById('fo-splices').value) || 0;
+      const connectors = parseInt(document.getElementById('fo-connectors').value) || 0;
+      const splitterLoss = parseFloat(document.getElementById('fo-splitter').value) || 0;
+
+      // Standar redaman ITU-T G.652 singlemode pada 1310nm
+      const cableLossCoeff = 0.35; // dB per km
+      const spliceLossCoeff = 0.05; // dB per splice
+      const connectorLossCoeff = 0.25; // dB per connector
+      const safetyMargin = 2.0; // dB margin cadangan penuaan kabel
+
+      const cableLossTotal = length * cableLossCoeff;
+      const spliceLossTotal = splices * spliceLossCoeff;
+      const connLossTotal = connectors * connectorLossCoeff;
+
+      const totalLoss = cableLossTotal + spliceLossTotal + connLossTotal + splitterLoss + safetyMargin;
+      
+      const txPower = 3.0; // Tx OLT standar +3 dBm
+      const rxPower = txPower - totalLoss;
+
+      document.getElementById('fo-res-loss').textContent = `${totalLoss.toFixed(2)} dB`;
+      document.getElementById('fo-res-rx').textContent = `${rxPower.toFixed(2)} dBm`;
+
+      const statusEl = document.getElementById('fo-res-status');
+      if (rxPower >= -24 && rxPower <= -8) {
+        statusEl.className = 'px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-semibold flex items-center gap-2';
+        statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>Sangat Bagus (Ideal Sesuai Standar GPON Telkom -8 s/d -24 dBm)</span>';
+      } else if (rxPower < -24 && rxPower >= -27) {
+        statusEl.className = 'px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 font-semibold flex items-center gap-2';
+        statusEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>Kritis / Marginal (-24 s/d -27 dBm, Berpotensi Packet Loss / Redaman Tinggi)</span>';
+      } else {
+        statusEl.className = 'px-3 py-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 font-semibold flex items-center gap-2';
+        statusEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i><span>Link Terputus / Loss Sangat Besar (&lt; -27 dBm, ONT Tidak Akan Terhubung)</span>';
+      }
+    }
+
+    // ================= KUIS UKK SECTION =================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      currentQuizAnswers = {};
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          ${kuisData.map((q, idx) => `
+            <div class="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-3" id="quiz-card-${q.id}">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                  Pertanyaan #${idx + 1}
+                </span>
+                <span id="quiz-status-${q.id}" class="text-xs text-slate-500 font-medium">Belum dijawab</span>
+              </div>
+
+              <p class="text-sm font-semibold text-white leading-relaxed">
+                ${q.soal}
+              </p>
+
+              <div class="space-y-2 pt-1">
+                ${q.pilihan.map((opt, optIdx) => `
+                  <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-slate-700 cursor-pointer transition-colors text-xs text-slate-300">
+                    <input type="radio" name="soal-${q.id}" value="${optIdx}" onchange="selectQuizOption(${q.id}, ${optIdx})" class="w-4 h-4 text-cyan-500 focus:ring-0 bg-slate-900 border-slate-700">
+                    <span>${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+
+              <!-- Pembahasan Card (Hidden initially) -->
+              <div id="pembahasan-${q.id}" class="hidden p-3 rounded-lg bg-slate-950 border text-xs leading-relaxed space-y-1">
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-800">
+            <span class="text-xs text-slate-400" id="quiz-answered-count">0 dari ${kuisData.length} soal dijawab</span>
+            <button onclick="submitQuiz()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 text-white font-bold text-xs shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-double"></i>
+              Selesai & Cek Nilai Uji Kompetensi
+            </button>
+          </div>
+
+          <!-- Quiz Result Summary Banner (Hidden initially) -->
+          <div id="quiz-score-banner" class="hidden p-6 rounded-2xl border text-center space-y-3">
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(soalId, optionIdx) {
+      currentQuizAnswers[soalId] = optionIdx;
+      document.getElementById(`quiz-status-${soalId}`).innerHTML = '<span class="text-cyan-400 font-semibold"><i class="fa-solid fa-check mr-1"></i>Sudah Dijawab</span>';
+      
+      const count = Object.keys(currentQuizAnswers).length;
+      document.getElementById('quiz-answered-count').textContent = `${count} dari ${kuisData.length} soal dijawab`;
+    }
+
+    function submitQuiz() {
+      const totalSoal = kuisData.length;
+      let benar = 0;
+
+      kuisData.forEach(q => {
+        const userChoice = currentQuizAnswers[q.id];
+        const card = document.getElementById(`quiz-card-${q.id}`);
+        const pBox = document.getElementById(`pembahasan-${q.id}`);
+        pBox.classList.remove('hidden');
+
+        if (userChoice === q.kunci) {
+          benar++;
+          card.classList.add('border-emerald-500/50');
+          pBox.className = 'p-3 rounded-lg bg-emerald-950/20 border border-emerald-500/30 text-xs text-emerald-300 leading-relaxed';
+          pBox.innerHTML = `<strong>Jawaban Benar!</strong> ${q.pembahasan}`;
+        } else {
+          card.classList.add('border-rose-500/50');
+          pBox.className = 'p-3 rounded-lg bg-rose-950/20 border border-rose-500/30 text-xs text-rose-300 leading-relaxed';
+          pBox.innerHTML = `<strong>Jawaban Kurang Tepat.</strong> Kunci yang benar adalah pilihan index ke-${q.kunci + 1}. <br>${q.pembahasan}`;
+        }
+      });
+
+      const score = Math.round((benar / totalSoal) * 100);
+      const banner = document.getElementById('quiz-score-banner');
+      banner.classList.remove('hidden');
+
+      if (score >= 75) {
+        banner.className = 'p-6 rounded-2xl bg-gradient-to-br from-emerald-950/40 to-slate-900 border border-emerald-500/40 text-center space-y-3';
+        banner.innerHTML = `
+          <div class="text-4xl font-extrabold text-emerald-400">${score} / 100</div>
+          <div class="text-sm font-bold text-white uppercase tracking-wider">KOMPETEN - Predikat Sangat Baik!</div>
+          <p class="text-xs text-slate-300 max-w-md mx-auto">
+            Selamat! Ananda telah memahami konsep inti Administrasi Jaringan, Routing PCC, Port Knocking, dan Fiber Optic dengan sangat baik.
+          </p>
+        `;
+        // Trigger celebratory confetti
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        }
+      } else {
+        banner.className = 'p-6 rounded-2xl bg-gradient-to-br from-amber-950/40 to-slate-900 border border-amber-500/40 text-center space-y-3';
+        banner.innerHTML = `
+          <div class="text-4xl font-extrabold text-amber-400">${score} / 100</div>
+          <div class="text-sm font-bold text-white uppercase tracking-wider">PERLU PENGAYAAN MATERI</div>
+          <p class="text-xs text-slate-300 max-w-md mx-auto">
+            Jangan berkecil hati. Buka kembali tab <strong>Modul Teori</strong> dan pelajari ulang materi pembahasan di setiap butir soal di atas.
+          </p>
+        `;
+      }
+
+      banner.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      currentQuizAnswers = {};
+      renderQuiz();
+      showToast('Kuis telah di-reset ke kondisi awal.', 'info');
+    }
+
+    // ================= PRESENSI & LOGBOOK HANDLERS =================
+    function handlePresensiSubmit(event) {
+      event.preventDefault();
+      const nama = document.getElementById('presensi-nama').value.trim();
+      const kelas = document.getElementById('presensi-kelas').value;
+      const materi = document.getElementById('presensi-materi').value;
+      const catatan = document.getElementById('presensi-catatan').value.trim();
+
+      const btn = document.getElementById('btn-submit-presensi');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan ke Cloud...';
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(res => {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Presensi Sekarang';
+          if (res.status === 'success') {
+            showToast(res.message, 'success');
+            document.getElementById('form-presensi').reset();
+          } else {
+            showToast(res.message, 'error');
+          }
+        }).withFailureHandler(err => {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Presensi Sekarang';
+          showToast('Koneksi Apps Script Gagal: ' + err.toString(), 'error');
+        }).simpanPresensi(nama, kelas, materi, catatan);
+      } else {
+        // Fallback demo local storage
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Presensi Sekarang';
+          showToast(`Presensi ananda ${nama} (${kelas}) berhasil dicatat ke sistem!`, 'success');
+          document.getElementById('form-presensi').reset();
+        }, 600);
+      }
+    }
+
+    function handleLogbookSubmit(event) {
+      event.preventDefault();
+      const payload = {
+        nama: document.getElementById('log-nama').value.trim(),
+        kelas: document.getElementById('log-kelas').value,
+        jobsheetId: document.getElementById('log-jobsheet').value,
+        status: document.getElementById('log-status').value,
+        hasilUji: document.getElementById('log-hasil').value.trim(),
+        kendala: document.getElementById('log-kendala').value.trim()
+      };
+
+      const btn = document.getElementById('btn-submit-logbook');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim Laporan...';
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(res => {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Simpan Laporan Logbook';
+          if (res.status === 'success') {
+            showToast(res.message, 'success');
+            document.getElementById('form-logbook').reset();
+          } else {
+            showToast(res.message, 'error');
+          }
+        }).withFailureHandler(err => {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Simpan Laporan Logbook';
+          showToast('Error Cloud: ' + err.toString(), 'error');
+        }).simpanLogbook(payload);
+      } else {
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Simpan Laporan Logbook';
+          showToast(`Laporan Praktikum ${payload.jobsheetId} oleh ${payload.nama} berhasil disimpan ke database guru!`, 'success');
+          document.getElementById('form-logbook').reset();
+        }, 600);
+      }
+    }
+  </script>
+</body>
+</html>
